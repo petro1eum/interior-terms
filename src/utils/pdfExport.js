@@ -297,8 +297,7 @@ export const exportStageToPdf = async (stageInfo) => {
 
     await html2pdf().set(options).from(element).save();
   } catch (error) {
-    console.error('Error exporting PDF:', error);
-    // Здесь можно добавить уведомление пользователю об ошибке
+    // Handle export error silently
   }
 };
 
@@ -417,7 +416,6 @@ export const exportFullMatrixToPdf = async () => {
 
     await html2pdf().set(options).from(element).save();
   } catch (error) {
-    console.error('Error exporting matrix PDF:', error);
-    // Здесь можно добавить уведомление пользователю об ошибке
+    // Handle export error silently
   }
 }; 

@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const FullMatrix = () => {
   const responsibilities = [
     'Планировочное решение',
@@ -48,7 +46,7 @@ export const FullMatrix = () => {
       </thead>
       <tbody>
         {responsibilities.map((resp, idx) => (
-          <tr key={idx}>
+          <tr key={`${resp}-${idx}`}>
             <td className="border p-2">{resp}</td>
             {stages.map(stage => (
               <td key={stage.id} className="border p-2 text-center">

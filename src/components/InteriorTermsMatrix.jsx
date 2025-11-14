@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Info, ChevronDown, ChevronUp, AlertTriangle, Download } from 'lucide-react';
+import { Info, AlertTriangle, Download } from 'lucide-react';
 import { projectStages } from '@/data/stages';
 import { Modal } from '@/components/ui/modal';
 import { abbreviations } from '@/data/stages/abbreviations';
@@ -33,13 +33,41 @@ const stageCategories = {
 };
 
 // Переиспользуемые компоненты
+const getBulletColorClass = (color) => {
+  const colorMap = {
+    blue: 'bg-blue-400',
+    yellow: 'bg-yellow-400',
+    green: 'bg-green-400',
+    orange: 'bg-orange-400',
+    red: 'bg-red-400',
+    purple: 'bg-purple-400',
+    indigo: 'bg-indigo-400',
+    gray: 'bg-gray-400'
+  };
+  return colorMap[color] || 'bg-blue-400';
+};
+
+const getIconColorClass = (color) => {
+  const colorMap = {
+    blue: 'text-blue-500',
+    yellow: 'text-yellow-500',
+    green: 'text-green-500',
+    orange: 'text-orange-500',
+    red: 'text-red-500',
+    purple: 'text-purple-500',
+    indigo: 'text-indigo-500',
+    gray: 'text-gray-500'
+  };
+  return colorMap[color] || 'text-blue-500';
+};
+
 const List = ({ items, color = 'blue', renderItem }) => {
-  const bulletClass = `w-2 h-2 bg-${color}-400 rounded-full mr-2`;
-  
+  const bulletClass = `w-2 h-2 ${getBulletColorClass(color)} rounded-full mr-2`;
+
   return (
     <ul className="space-y-2">
       {items.map((item, idx) => (
-        <li key={idx} className="text-sm text-gray-600 flex items-center">
+        <li key={`${item}-${idx}`} className="text-sm text-gray-600 flex items-center">
           <span className={bulletClass} />
           {renderItem ? renderItem(item) : item}
         </li>
@@ -50,7 +78,7 @@ const List = ({ items, color = 'blue', renderItem }) => {
 
 const SectionHeader = ({ icon: Icon, title, color = 'blue' }) => (
   <div className="flex items-center gap-3 mb-4">
-    <Icon className={`w-5 h-5 text-${color}-500`} />
+    <Icon className={`w-5 h-5 ${getIconColorClass(color)}`} />
     <h3 className="text-xl font-bold">{title}</h3>
   </div>
 );
@@ -520,15 +548,12 @@ const InteriorTermsMatrix = () => {
         <Legend />
         <MatrixTable onStageSelect={setSelectedStage} />
 
-        <Modal 
-          isOpen={!!selectedStage} 
+        <Modal
+          isOpen={!!selectedStage}
           onClose={() => setSelectedStage(null)}
         >
           {selectedStage && (
-            <>
-              {console.log('Opening modal for stage:', selectedStage)}
-              <StageDetails stage={selectedStage} />
-            </>
+            <StageDetails stage={selectedStage} />
           )}
         </Modal>
       </CardContent>

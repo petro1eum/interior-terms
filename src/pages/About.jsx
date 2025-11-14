@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Coffee, 
   Award, 
@@ -12,6 +12,34 @@ import {
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
+
+const getBgColorClass = (color) => {
+  const colorMap = {
+    blue: 'bg-blue-50',
+    amber: 'bg-amber-50',
+    emerald: 'bg-emerald-50',
+    purple: 'bg-purple-50',
+    yellow: 'bg-yellow-50',
+    green: 'bg-green-50',
+    orange: 'bg-orange-50',
+    red: 'bg-red-50'
+  };
+  return colorMap[color] || 'bg-blue-50';
+};
+
+const getTextColorClass = (color) => {
+  const colorMap = {
+    blue: 'text-blue-500',
+    amber: 'text-amber-500',
+    emerald: 'text-emerald-500',
+    purple: 'text-purple-500',
+    yellow: 'text-yellow-500',
+    green: 'text-green-500',
+    orange: 'text-orange-500',
+    red: 'text-red-500'
+  };
+  return colorMap[color] || 'text-blue-500';
+};
 
 export const About = () => {
   const milestones = [
@@ -94,12 +122,12 @@ export const About = () => {
               {milestones.map((milestone, index) => {
                 const Icon = milestone.icon;
                 return (
-                  <div 
-                    key={index} 
+                  <div
+                    key={`${milestone.year}-${milestone.title}`}
                     className="w-full flex-shrink-0 flex items-center gap-8"
                   >
-                    <div className={`bg-${milestone.color}-50 p-6 rounded-full`}>
-                      <Icon className={`w-12 h-12 text-${milestone.color}-500`} />
+                    <div className={`${getBgColorClass(milestone.color)} p-6 rounded-full`}>
+                      <Icon className={`w-12 h-12 ${getTextColorClass(milestone.color)}`} />
                     </div>
                     <div>
                       <div className="text-sm font-medium text-gray-500 mb-2">
@@ -128,9 +156,9 @@ export const About = () => {
           </div>
 
           <div className="flex justify-center gap-2 mt-6">
-            {milestones.map((_, index) => (
+            {milestones.map((milestone, index) => (
               <button
-                key={index}
+                key={`dot-${milestone.year}-${milestone.title}`}
                 className={`w-2 h-2 rounded-full transition-colors ${
                   currentSlide === index ? 'bg-blue-500' : 'bg-gray-300'
                 }`}

@@ -1,4 +1,3 @@
-import React from 'react';
 import { FileText, Boxes, Users, Workflow } from 'lucide-react';
 import { StageDetails } from '@/components/StageDetails';
 import { designStages } from '@/data/stages/designStages';

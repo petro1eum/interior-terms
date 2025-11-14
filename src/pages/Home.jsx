@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Shield, Handshake, Target, Code, Heart } from 'lucide-react';
 

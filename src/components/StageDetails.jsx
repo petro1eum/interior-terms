@@ -21,16 +21,9 @@ const allStages = {
 };
 
 export const StageDetails = ({ stage }) => {
-  const stageInfo = allStages[stage];
   const stageDetails = allStages[stage];
-  
-  console.log('Stage ID:', stage);
-  console.log('Stage Info:', stageInfo);
-  console.log('Stage Details:', stageDetails);
-  console.log('Deliverables:', stageDetails?.deliverables);
-  console.log('Responsibilities:', stageDetails?.responsibilities);
-  
-  if (!stageInfo || !stageDetails) return null;
+
+  if (!stageDetails) return null;
 
   const [isExporting, setIsExporting] = useState(false);
 
@@ -39,7 +32,7 @@ export const StageDetails = ({ stage }) => {
     try {
       await exportStageToPdf(stageDetails);
     } catch (error) {
-      console.error('Export failed:', error);
+      // Handle export error silently
     } finally {
       setIsExporting(false);
     }
@@ -60,28 +53,28 @@ export const StageDetails = ({ stage }) => {
         {item.items && (
           <ul className="ml-4 text-sm text-gray-600">
             {item.items.map((subItem, idx) => (
-              <li key={idx} className="list-disc">{subItem}</li>
+              <li key={`${subItem}-${idx}`} className="list-disc">{subItem}</li>
             ))}
           </ul>
         )}
         {item.elements && (
           <ul className="ml-4 text-sm text-gray-600">
             {item.elements.map((element, idx) => (
-              <li key={idx} className="list-disc">{element}</li>
+              <li key={`${element}-${idx}`} className="list-disc">{element}</li>
             ))}
           </ul>
         )}
         {item.stages && (
           <ul className="ml-4 text-sm text-gray-600">
             {item.stages.map((stage, idx) => (
-              <li key={idx} className="list-disc">{stage}</li>
+              <li key={`${stage}-${idx}`} className="list-disc">{stage}</li>
             ))}
           </ul>
         )}
         {item.views && (
           <ul className="ml-4 text-sm text-gray-600">
             {item.views.map((view, idx) => (
-              <li key={idx} className="list-disc">{view}</li>
+              <li key={`${view}-${idx}`} className="list-disc">{view}</li>
             ))}
           </ul>
         )}
@@ -116,13 +109,13 @@ export const StageDetails = ({ stage }) => {
         <div className="flex justify-between items-start">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <h2 className="text-2xl font-bold">{stageInfo.id}</h2>
+              <h2 className="text-2xl font-bold">{stageDetails.id}</h2>
               <span className="text-xl text-gray-600">—</span>
-              <span className="text-xl">{stageInfo.title}</span>
-              <span className="text-gray-500">{stageInfo.subtext}</span>
+              <span className="text-xl">{stageDetails.title}</span>
+              <span className="text-gray-500">{stageDetails.subtext}</span>
             </div>
-            <p className="text-gray-700">{stageInfo.fullName}</p>
-            <p className="text-gray-600 mt-2">{stageInfo.description.short}</p>
+            <p className="text-gray-700">{stageDetails.fullName}</p>
+            <p className="text-gray-600 mt-2">{stageDetails.description.short}</p>
           </div>
 
           <button 
@@ -186,7 +179,7 @@ export const StageDetails = ({ stage }) => {
                     <h4 className="font-medium text-blue-900 mb-3">Включено в этап:</h4>
                     <div className="space-y-4">
                       {resp.included.map((item, idx) => (
-                        <div key={idx} className="bg-white p-3 rounded-lg">
+                        <div key={typeof item === 'string' ? `${item}-${idx}` : `${item.title || ''}-${idx}`} className="bg-white p-3 rounded-lg">
                           {typeof item === 'string' ? (
                             // Если item это строка
                             <div className="text-sm text-gray-600">{item}</div>
@@ -200,42 +193,42 @@ export const StageDetails = ({ stage }) => {
                               {item.variants && (
                                 <ul className="ml-4 text-sm text-gray-600">
                                   {item.variants.map((variant, idx) => (
-                                    <li key={idx} className="list-disc">{variant}</li>
+                                    <li key={`${variant}-${idx}`} className="list-disc">{variant}</li>
                                   ))}
                                 </ul>
                               )}
                               {item.options && (
                                 <ul className="ml-4 text-sm text-gray-600">
                                   {item.options.map((option, idx) => (
-                                    <li key={idx} className="list-disc">{option}</li>
+                                    <li key={`${option}-${idx}`} className="list-disc">{option}</li>
                                   ))}
                                 </ul>
                               )}
                               {item.items && (
                                 <ul className="ml-4 text-sm text-gray-600">
                                   {item.items.map((subItem, idx) => (
-                                    <li key={idx} className="list-disc">{subItem}</li>
+                                    <li key={`${subItem}-${idx}`} className="list-disc">{subItem}</li>
                                   ))}
                                 </ul>
                               )}
                               {item.elements && (
                                 <ul className="ml-4 text-sm text-gray-600">
                                   {item.elements.map((element, idx) => (
-                                    <li key={idx} className="list-disc">{element}</li>
+                                    <li key={`${element}-${idx}`} className="list-disc">{element}</li>
                                   ))}
                                 </ul>
                               )}
                               {item.stages && (
                                 <ul className="ml-4 text-sm text-gray-600">
                                   {item.stages.map((stage, idx) => (
-                                    <li key={idx} className="list-disc">{stage}</li>
+                                    <li key={`${stage}-${idx}`} className="list-disc">{stage}</li>
                                   ))}
                                 </ul>
                               )}
                               {item.views && (
                                 <ul className="ml-4 text-sm text-gray-600">
                                   {item.views.map((view, idx) => (
-                                    <li key={idx} className="list-disc">{view}</li>
+                                    <li key={`${view}-${idx}`} className="list-disc">{view}</li>
                                   ))}
                                 </ul>
                               )}
@@ -287,7 +280,7 @@ export const StageDetails = ({ stage }) => {
               <SectionHeader icon={Info} title="Результаты работ" />
               <div className="space-y-4">
                 {stageDetails.deliverables.map((del, index) => (
-                  <div key={index} className="bg-gray-50 p-4 rounded-lg">
+                  <div key={`${del.title}-${index}`} className="bg-gray-50 p-4 rounded-lg">
                     <h4 className="font-medium mb-2">{del.title}</h4>
                     <p className="text-sm text-gray-600 mb-2">Формат: {del.format}</p>
                     {del.contents?.length > 0 && (
@@ -342,7 +335,7 @@ export const StageDetails = ({ stage }) => {
                 {stageDetails.timeline.phases?.length > 0 && (
                   <div className="space-y-2">
                     {stageDetails.timeline.phases.map((phase, index) => (
-                      <div key={index} className="bg-blue-50 p-3 rounded-lg flex justify-between items-center">
+                      <div key={`${phase.name}-${index}`} className="bg-blue-50 p-3 rounded-lg flex justify-between items-center">
                         <span className="font-medium">{phase.name}</span>
                         <span className="text-gray-600">{phase.duration}</span>
                       </div>

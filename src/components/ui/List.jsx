@@ -1,10 +1,24 @@
+const getBulletColorClass = (color) => {
+  const colorMap = {
+    blue: 'bg-blue-400',
+    yellow: 'bg-yellow-400',
+    green: 'bg-green-400',
+    orange: 'bg-orange-400',
+    red: 'bg-red-400',
+    purple: 'bg-purple-400',
+    indigo: 'bg-indigo-400',
+    gray: 'bg-gray-400'
+  };
+  return colorMap[color] || 'bg-blue-400';
+};
+
 export const List = ({ items, color = 'blue' }) => {
-  const bulletClass = `w-2 h-2 bg-${color}-400 rounded-full mr-2`;
+  const bulletClass = `w-2 h-2 ${getBulletColorClass(color)} rounded-full mr-2`;
   
   return (
     <ul className="space-y-3">
       {items.map((item, idx) => (
-        <li key={idx} className="text-gray-600">
+        <li key={typeof item === 'object' ? `${item.title || ''}-${idx}` : `${item}-${idx}`} className="text-gray-600">
           {typeof item === 'object' ? (
             <div className="space-y-2">
               {/* Заголовок */}
@@ -31,7 +45,7 @@ export const List = ({ items, color = 'blue' }) => {
               {item.stages && Array.isArray(item.stages) && (
                 <ul className="ml-8 space-y-1">
                   {item.stages.map((stage, i) => (
-                    <li key={i} className="text-sm text-gray-600 list-disc">
+                    <li key={`${stage}-${i}`} className="text-sm text-gray-600 list-disc">
                       {stage}
                     </li>
                   ))}
@@ -42,7 +56,7 @@ export const List = ({ items, color = 'blue' }) => {
               {item.scope && Array.isArray(item.scope) && (
                 <ul className="ml-8 space-y-1">
                   {item.scope.map((scope, i) => (
-                    <li key={i} className="text-sm text-gray-600 list-disc">
+                    <li key={`${scope}-${i}`} className="text-sm text-gray-600 list-disc">
                       {scope}
                     </li>
                   ))}

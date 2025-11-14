@@ -1,4 +1,3 @@
-import React from 'react';
 import InteriorTermsMatrix from '../components/InteriorTermsMatrix';  // Изменили импорт под оригинальный экспорт
 
 export const MatrixPage = () => {
